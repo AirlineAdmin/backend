@@ -7,11 +7,14 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15"/>
+        <PackageReference Include="Aspire.MongoDB.EntityFrameworkCore" Version="17.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
     </ItemGroup>
 
     <ItemGroup>
-      <Folder Include="Controllers\" />
+      <Folder Include="Repositories\" />
+      <Folder Include="Resources\" />
+      <Folder Include="Services\" />
     </ItemGroup>
 
     <ItemGroup>

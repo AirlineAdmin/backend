@@ -12,11 +12,14 @@ var garnetCache = builder.AddGarnet("garnetCache")
 var financeDbUsername = builder.AddParameter("financeDbUsername", true);
 var financeDbPassword = builder.AddParameter("financeDbPassword", true);
 
+financeDbUsername.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_FINANCEDB_USER") ?? "AirlineAdmin");
+financeDbPassword.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_FINANCEDB_PASS") ?? "InsecureAF");
+
 var financeDb = builder.AddPostgres("financeDb",financeDbUsername,financeDbPassword)
     .WithDataVolume();
 
 
-var financeApi = builder.AddProject<Projects.AirlineAdmin_Finance_API>("financeApi")
+var financeApi = builder.AddDotnetProject("financeApi","../AirlineAdmin.Finance.API")
     .WithReference(financeDb)
     .WaitFor(financeDb)
     .WithReference(garnetCache)
@@ -27,18 +30,23 @@ var financeApi = builder.AddProject<Projects.AirlineAdmin_Finance_API>("financeA
 
 var userDbUsername = builder.AddParameter("userDbUsername", true);
 var userDbPassword = builder.AddParameter("userDbPassword", true);
+
+userDbUsername.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_USER") ?? "AirlineAdmin");
+userDbPassword.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_PASS") ?? "InsecureAF");
+
+
 var userDb = builder.AddPostgres("userDb",userDbUsername,userDbPassword)
     .WithDataVolume();
 
 
-var userApi = builder.AddProject<Projects.AirlineAdmin_User_API>("userApi")
+var userApi = builder.AddDotnetProject("userApi","../AirlineAdmin.User.API")
     .WithReference(userDb)
     .WaitFor(userDb);
 
 var aircraftDb = builder.AddMongoDB("aircraftDb")
     .WithDataVolume();
 
-var aircraftApi = builder.AddProject<Projects.AirlineAdmin_Aircraft_API>("aircraftApi")
+var aircraftApi = builder.AddDotnetProject("aircraftApi","../AirlineAdmin.Aircraft.API")
     .WithReference(aircraftDb)
     .WaitFor(aircraftDb);
 
