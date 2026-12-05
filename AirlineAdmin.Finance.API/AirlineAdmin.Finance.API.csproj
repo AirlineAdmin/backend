@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\AirlineAdmin.ServiceDefaults\AirlineAdmin.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\AirlineAdmin.Shared\AirlineAdmin.Shared.csproj" />
   </ItemGroup>
 
   <ItemGroup>

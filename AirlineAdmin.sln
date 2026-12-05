@@ -12,6 +12,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AirlineAdmin.User.API", "Ai
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AirlineAdmin.Aircraft.API", "AirlineAdmin.Aircraft.API\AirlineAdmin.Aircraft.API.csproj", "{CAE55BCB-56EA-4CD0-A5C1-08B51B6CF055}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AirlineAdmin.Shared", "AirlineAdmin.Shared\AirlineAdmin.Shared.csproj", "{BD331EAC-10AE-4611-86A5-4E8C726B178A}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -38,6 +40,10 @@ Global
 		{CAE55BCB-56EA-4CD0-A5C1-08B51B6CF055}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CAE55BCB-56EA-4CD0-A5C1-08B51B6CF055}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CAE55BCB-56EA-4CD0-A5C1-08B51B6CF055}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BD331EAC-10AE-4611-86A5-4E8C726B178A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD331EAC-10AE-4611-86A5-4E8C726B178A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD331EAC-10AE-4611-86A5-4E8C726B178A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BD331EAC-10AE-4611-86A5-4E8C726B178A}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
