@@ -1,6 +1,11 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 
+// Loads environment variables from .env file.
+if (File.Exists("../.env"))
+{
+    DotNetEnv.Env.Load("../.env");
+}
 
 var messaging = builder.AddKafka("messaging")
     .WithDataVolume();
