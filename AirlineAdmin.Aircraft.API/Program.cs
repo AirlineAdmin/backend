@@ -1,4 +1,5 @@
 using AirlineAdmin.Aircraft.API.DAL;
+using AirlineAdmin.Aircraft.API.Services;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -11,6 +12,8 @@ builder.Services.AddDbContextPool<AircraftDbContext>(options =>
     options.UseMongoDB(
         builder.Configuration.GetConnectionString("aircraftDb")!,
         "aircraftDb"));
+
+builder.Services.AddHostedService<AircraftImporterBackgroundService>();
 
 builder.Services.AddControllers();
 
