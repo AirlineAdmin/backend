@@ -45,6 +45,10 @@
           "type": "number",
           "description": "The width of an aircraft fuselage"
         },
+        "length": {
+          "type": "number",
+          "description": "The length of an aircraft fuselage"
+        },
         "height": {
           "type": "number",
           "description": "The height of an aircraft fuselage"
