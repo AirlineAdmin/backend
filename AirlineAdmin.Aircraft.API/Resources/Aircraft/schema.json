@@ -36,8 +36,26 @@
       },
       "required": ["productionStart","firstFlight"],
       "$comment": "Does not necessarily need to certified"
+    },
+    "dimensions": {
+      "description": "The measurements of an aircraft",
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "description": "The width of an aircraft fuselage"
+        },
+        "height": {
+          "type": "number",
+          "description": "The height of an aircraft fuselage"
+        },
+        "wingspan": {
+          "type": "number",
+          "description": "The total wingspan of an aircraft"
+        }
+      }
     }
   },
-  "required": ["aircraftModel","aircraftFamily","manufacturer","timeline"]
+  "required": ["aircraftModel","aircraftFamily","manufacturer","timeline","dimensions"]
 }
 
