@@ -1,0 +1,19 @@
+{
+  "$schema": "https://github.com/AirlineAdmin/backend/blob/feat-basic-aircraft-api/AirlineAdmin.Aircraft.API/Resources/Aircraft/aircraft.schema.json",
+  "aircraftModel": "Max 7",
+  "aircraftIcao": "B37M",
+  "aircraftFamily": "737MAX",
+  "manufacturer": "Boeing",
+  "aircraftArchetype": "Airliner",
+  "timeline": {
+    "productionStart": "2017-11-01",
+    "certification": "2026-08-03",
+    "firstFlight": "2018-03-16"
+  },
+  "dimensions": {
+    "width": 3.76,
+    "length": 35.56,
+    "height": 12.3,
+    "wingspan": 35.92
+  }
+}

@@ -21,6 +21,10 @@ public sealed class Aircraft
     [MaxLength(50)]
     public required string Model { get; init; }
     
+    [JsonPropertyName("aircraftIcao")]
+    [MaxLength(4)]
+    public required string Icao { get; init; }
+    
     [JsonPropertyName("aircraftArchetype")]
     public required AircraftArchetype Archetype { get; set; }
     

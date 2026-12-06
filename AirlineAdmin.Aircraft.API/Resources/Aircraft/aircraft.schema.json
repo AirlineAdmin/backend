@@ -9,6 +9,10 @@
       "description": "The aircraft model, in the case of a Boeing 737 Max 8, it is Max 8",
       "type": "string"
     },
+    "aircraftIcao": {
+      "description": "The aircraft ICAO code, in the case of a Boeing 737 Max 8, it is B37M",
+      "type": "string"
+    },
     "aircraftFamily": {
       "description": "The aircraft family, a short and unique identifier to tie the members of a family together, in the case of a Boeing 737 Max 8, it would 737MAX",
       "type": "string"
