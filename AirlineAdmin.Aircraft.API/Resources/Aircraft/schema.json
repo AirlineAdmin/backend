@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airlineadmin.com/aircraft.schema.json",
+  "title": "Aircraft",
+  "description": "An aircraft and its attributes in the Airline Admin game",
+  "type": "object",
+  "properties": {
+    "aircraftModel": {
+      "description": "The aircraft model, in the case of a Boeing 737 Max 8, it is Max 8",
+      "type": "string"
+    },
+    "aircraftFamily": {
+      "description": "The aircraft family, a short and unique identifier to tie the members of a family together, in the case of a Boeing 737 Max 8, it would 737MAX",
+      "type": "string"
+    },
+    "manufacturer": {
+      "description": "The aircraft manufacturer, a short and unique string, in the case of a Boeing 737 Max 8, it is Boeing",
+      "type": "string"
+    },
+    "timeline": {
+      "description": "The timeline details for an aircraft, such as production start or certification",
+      "type": "object",
+      "properties": {
+        "productionStart": {
+          "description": "the start date of production, in the format",
+          "type": "object"
+        },
+        "certification": {
+          "description": "the certification date for an aircraft",
+          "type": "object"
+        },
+        "firstFlight": {
+          "description": "The date of the first flight",
+          "type": "object"
+        }
+      }
+    }
+  },
+  "required": ["aircraftModel","aircraftFamily","manufacturer","timeline"]
+}
+
