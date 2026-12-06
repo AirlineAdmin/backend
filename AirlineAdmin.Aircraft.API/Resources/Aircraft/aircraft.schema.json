@@ -17,6 +17,11 @@
       "description": "The aircraft manufacturer, a short and unique string, in the case of a Boeing 737 Max 8, it is Boeing",
       "type": "string"
     },
+    "aircraftArchetype": {
+      "type": "string",
+      "description": "What kind the aircraft is, if it is an airliner, cargo, fighter jet, etc..",
+      "enum": ["Airliner","Cargo","FighterJet","Firefighting","Helicopter"]
+    },
     "timeline": {
       "description": "The timeline details for an aircraft, such as production start or certification",
       "type": "object",

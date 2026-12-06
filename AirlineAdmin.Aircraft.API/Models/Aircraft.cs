@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
+using AirlineAdmin.Aircraft.API.Enums;
 
 namespace AirlineAdmin.Aircraft.API.Models;
 
@@ -19,6 +20,10 @@ public sealed class Aircraft
     [JsonPropertyName("aircraftModel")]
     [MaxLength(50)]
     public required string Model { get; init; }
+    
+    [JsonPropertyName("aircraftArchetype")]
+    [MaxLength(50)]
+    public required AircraftArchetype Archetype { get; set; }
     
     public required Timeline Timeline { get; init; }
 }
