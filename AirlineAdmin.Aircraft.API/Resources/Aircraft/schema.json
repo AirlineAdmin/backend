@@ -33,7 +33,9 @@
           "description": "The date of the first flight",
           "type": "object"
         }
-      }
+      },
+      "required": ["productionStart","firstFlight"],
+      "$comment": "Does not necessarily need to certified"
     }
   },
   "required": ["aircraftModel","aircraftFamily","manufacturer","timeline"]
