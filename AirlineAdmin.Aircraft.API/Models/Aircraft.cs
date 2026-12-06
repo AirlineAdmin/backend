@@ -22,9 +22,9 @@ public sealed class Aircraft
     public required string Model { get; init; }
     
     [JsonPropertyName("aircraftArchetype")]
-    [MaxLength(50)]
     public required AircraftArchetype Archetype { get; set; }
     
+    [JsonPropertyName("timeline")]
     public required Timeline Timeline { get; init; }
 }
 
