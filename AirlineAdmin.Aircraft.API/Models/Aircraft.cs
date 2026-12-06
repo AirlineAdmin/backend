@@ -1,13 +1,12 @@
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
-using AirlineAdmin.Aircraft.API.Enums;
 
 namespace AirlineAdmin.Aircraft.API.Models;
 
 
 public sealed class Aircraft
 {
-    public Guid Id { get; init; }
+    public Guid Id { get; init; } = Guid.CreateVersion7();
     
     [JsonPropertyName("manufacturer")]
     [MaxLength(100)]
@@ -26,7 +25,8 @@ public sealed class Aircraft
     public required string Icao { get; init; }
     
     [JsonPropertyName("aircraftArchetype")]
-    public required AircraftArchetype Archetype { get; set; }
+    [MaxLength(25)]
+    public required string Archetype { get; set; }
     
     [JsonPropertyName("timeline")]
     public required Timeline Timeline { get; init; }
