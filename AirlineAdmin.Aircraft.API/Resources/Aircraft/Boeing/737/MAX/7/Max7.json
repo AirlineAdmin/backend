@@ -11,9 +11,20 @@
     "firstFlight": "2018-03-16"
   },
   "dimensions": {
-    "width": 3.76,
-    "length": 35.56,
-    "height": 12.3,
-    "wingspan": 35.92
+    "external": {
+      "width": 3.76,
+      "length": 35.56,
+      "height": 12.3,
+      "wingspan": 35.92
+    },
+    "internal": {
+      "cabinWidth": 3.56,
+      "cabinHeight": 2.2,
+      "cabinLength": 26.1,
+      "lowerCargoHold": 31.5
+    }
+  },
+  "crew": {
+    "pilots": 2
   }
 }
