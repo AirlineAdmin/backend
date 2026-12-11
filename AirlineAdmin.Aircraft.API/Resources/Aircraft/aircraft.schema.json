@@ -100,7 +100,8 @@
           },
           "required": ["cabinHeight","cabinWidth","cabinLength"]
         }
-      }
+      },
+      "required": ["external","internal"]
     },
     "crew": {
       "type": "object",
