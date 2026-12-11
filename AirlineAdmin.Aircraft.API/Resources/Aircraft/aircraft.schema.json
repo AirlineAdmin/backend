@@ -10,7 +10,11 @@
       "type": "string"
     },
     "aircraftIcao": {
-      "description": "The aircraft ICAO code, in the case of a Boeing 737 Max 8, it is B37M",
+      "description": "The aircraft ICAO code, in the case of a Boeing 737 Max 8, it is B37M, not mandatory, as I don't want to rule out experimental aircraft just yet",
+      "type": "string"
+    },
+    "aircraftIAta": {
+      "description": "The aircraft IATA code, in the case of a Boeing 737 Max 8, it is 7M8, not mandatory, as I don't want to rule out experimental aircraft just yet",
       "type": "string"
     },
     "aircraftFamily": {
@@ -23,8 +27,8 @@
     },
     "aircraftArchetype": {
       "type": "string",
-      "description": "What kind the aircraft is, if it is an airliner, cargo, fighter jet, etc..",
-      "enum": ["Airliner","Cargo","FighterJet","Firefighting","Helicopter"]
+      "description": "What kind the aircraft is, if it is an airliner, fighter jet, or helicopter",
+      "enum": ["Airliner","FighterJet","Helicopter"]
     },
     "timeline": {
       "description": "The timeline details for an aircraft, such as production start or certification",
@@ -50,26 +54,70 @@
       "description": "The measurements of an aircraft",
       "type": "object",
       "properties": {
-        "width": {
-          "type": "number",
-          "description": "The width of an aircraft fuselage"
+        "external": {
+          "type": "object",
+          "description": "The external measurements of an aircraft, such as height, width and length.",
+          "properties": {
+            "width": {
+              "type": "number",
+              "description": "The width of an aircraft fuselage, measured in meters"
+            },
+            "length": {
+              "type": "number",
+              "description": "The length of an aircraft fuselage, measured in meters"
+            },
+            "height": {
+              "type": "number",
+              "description": "The height of an aircraft fuselage, measured in meters"
+            },
+            "wingspan": {
+              "type": "number",
+              "description": "The total wingspan of an aircraft, measured in meters"
+            }
+          },
+          "required": ["width","length","height","wingspan"]
         },
-        "length": {
+        "internal": {
+          "type": "object",
+          "description": "The internal measurements of an aircraft, such as cabin height and width or lower cargo hold volume",
+          "properties": {
+            "cabinHeight": {
+              "type": "number",
+              "description": "The internal height"
+            },
+            "cabinWidth": {
+              "type": "number",
+              "description": "The internal width"
+            },
+            "cabinLength": {
+              "type": "number",
+              "description": "The internal length"
+            },
+            "lowerCargoHold": {
+              "type": "number",
+              "description": "The cubic area of the lower cargo hold, separate from the internal area, this is measured in cubic meters."
+            }
+          },
+          "required": ["cabinHeight","cabinWidth","cabinLength"]
+        }
+      }
+    },
+    "crew": {
+      "type": "object",
+      "description": "Details about the required number of pilots/cabin crew for an aircraft, (although cabin crew are not required when an aircraft is of type cargo or similar",
+      "properties": {
+        "pilots": {
           "type": "number",
-          "description": "The length of an aircraft fuselage"
+          "description": "The minimum amount of pilots required to operate the aircraft."
         },
-        "height": {
+        "cabinCrew": {
           "type": "number",
-          "description": "The height of an aircraft fuselage"
-        },
-        "wingspan": {
-          "type": "number",
-          "description": "The total wingspan of an aircraft"
+          "description": "The minimum recommended amount of cabin crew required to serve the passengers on the aircraft"
         }
       },
-      "required": ["width","length","height","wingspan"]
+      "required": ["pilots"]
     }
   },
-  "required": ["aircraftModel","aircraftFamily","manufacturer","timeline","dimensions"]
+  "required": ["aircraftModel","aircraftFamily","manufacturer","aircraftArchetype","timeline","dimensions","crew"]
 }
 
