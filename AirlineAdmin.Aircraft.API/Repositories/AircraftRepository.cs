@@ -1,8 +1,9 @@
+using AirlineAdmin.Aircraft.API.DAL;
 using AirlineAdmin.Shared.DTOs.Aircraft;
 
 namespace AirlineAdmin.Aircraft.API.Repositories;
 
-public class AircraftRepository: IAircraftRepository
+public class AircraftRepository(AircraftDbContext dbContext): IAircraftRepository
 {
     public async ValueTask<PublicAircraftDto> GetAircraftDtoByIcaoAsync(string icao)
     {
