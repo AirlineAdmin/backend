@@ -36,15 +36,15 @@
       "properties": {
         "productionStart": {
           "description": "the start date of production, in the format",
-          "type": "object"
+          "type": "string"
         },
         "certification": {
           "description": "the certification date for an aircraft",
-          "type": "object"
+          "type": "string"
         },
         "firstFlight": {
           "description": "The date of the first flight",
-          "type": "object"
+          "type": "string"
         }
       },
       "required": ["productionStart","firstFlight"],
