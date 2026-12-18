@@ -119,55 +119,19 @@
     },
     "payloadRange": {
       "type": "object",
-      "description": "the payload range, indicating how far an aircraft can travel with a given payload",
+      "description": "the payload range, indicating how far an aircraft can travel with a given payload, in this schema, every point is the range extracted from the diagram, and point a will always be at range 0, so it is not included,",
       "properties": {
-        "a": {
-          "type": "object",
-          "description": "point a is the aircraft at maximum zero fuel weight",
-          "properties": {
-            "weight": {
-              "type": "number"
-            },
-            "range": {
-              "type": "number"
-            }
-          }
-        },
         "b": {
-          "type": "object",
-          "description": "point b is at MTOW",
-          "properties": {
-            "weight": {
-              "type": "number"
-            },
-            "range": {
-              "type": "number"
-            }
-          }
+          "type": "number",
+          "description": "point b is at MTOW"
         },
         "c": {
-          "type": "object",
-          "description": "point c is at max fuel capacity and we have to sacrifice fuel load to get there",
-          "properties": {
-            "weight": {
-              "type": "number"
-            },
-            "range": {
-              "type": "number"
-            }
-          }
+          "type": "number",
+          "description": "point c is at max fuel capacity and we have to sacrifice fuel load to get there"
         },
         "d": {
-          "type": "object",
-          "description": "point d is at OEW",
-          "properties": {
-            "weight": {
-              "type": "number"
-            },
-            "range": {
-              "type": "number"
-            }
-          }
+          "type": "number",
+          "description": "point d is at OEW"
         }
       }
     },

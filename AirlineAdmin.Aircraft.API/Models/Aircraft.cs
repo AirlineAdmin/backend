@@ -127,8 +127,6 @@ public struct PayloadRange
         public int Range { get; init; }
     }
     
-    [JsonPropertyName("a")]
-    public PayloadCoordinate A { get; set; }
     
     [JsonPropertyName("b")]
     public PayloadCoordinate B { get; set; }
