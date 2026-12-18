@@ -4,6 +4,10 @@ using System.Text.Json.Serialization;
 namespace AirlineAdmin.Aircraft.API.Models;
 
 
+/// <summary>
+/// See schema at <see href="https://airlineadmin.com/aircraft.schema.json">Aircraft Schema</see>
+/// 
+/// </summary>
 public sealed class Aircraft
 {
     public Guid Id { get; init; } = Guid.CreateVersion7();
@@ -37,6 +41,15 @@ public sealed class Aircraft
     
     [JsonPropertyName("dimensions")]
     public required Dimensions Dimensions { get; init; }
+    
+    [JsonPropertyName("weight")]
+    public required Weight Weight { get; init; }
+    
+    [JsonPropertyName("payloadRange")]
+    public required PayloadRange PayloadRange { get; init; }
+    
+    [JsonPropertyName("crew")]
+    public required Crew Crew { get; init; }
 }
 
 
@@ -90,16 +103,48 @@ public struct Dimensions
     [JsonPropertyName("external")]
     public ExternalDimensions External { get; set; }
     
-    
-    [JsonPropertyName("certification")]
-    public DateOnly Certification { get; set; }
+    [JsonPropertyName("internal")]
+    public InternalDimensions Internal { get; set; }
 }
 
 public struct Weight
 {
     [JsonPropertyName("mtow")]
-    public int MTOW { get; init; }
+    public int MTow { get; init; }
     
     [JsonPropertyName("oew")]
-    public int OEW { get; init; }
+    public int Oew { get; init; }
+}
+
+public struct PayloadRange
+{
+    public struct PayloadCoordinate
+    {
+        [JsonPropertyName("weight")]
+        public int Weight { get; init; }
+        
+        [JsonPropertyName("range")]
+        public int Range { get; init; }
+    }
+    
+    [JsonPropertyName("a")]
+    public PayloadCoordinate A { get; set; }
+    
+    [JsonPropertyName("b")]
+    public PayloadCoordinate B { get; set; }
+    
+    [JsonPropertyName("c")]
+    public PayloadCoordinate C { get; set; }
+    
+    [JsonPropertyName("d")]
+    public PayloadCoordinate D { get; set; }
+}
+
+public struct Crew
+{
+    [JsonPropertyName("pilots")]
+    public int Pilots { get; init; }
+    
+    [JsonPropertyName("cabinCrew")]
+    public int CabinCrew { get; init; }
 }
