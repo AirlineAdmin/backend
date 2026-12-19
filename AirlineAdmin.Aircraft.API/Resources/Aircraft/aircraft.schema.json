@@ -107,13 +107,21 @@
       "type": "object",
       "description": "The various weights of an aircraft",
       "properties": {
+        "mtow": {
+          "type": "number",
+          "description": "The maximum takeoff weight of the aircraft in kgs"
+        },
         "oew": {
           "type": "number",
-          "description": "Operator Empty Weight, how much the aircraft weighs without any passengers, fuel, or cargo."
+          "description": "Operator Empty Weight of the aircraft in kg.s"
         },
         "maxZeroFuelWeight": {
           "type": "number",
-          "description": ""
+          "description": "the max zero fuel weight of the aircraft in kgs"
+        },
+        "fuelCapacity": {
+          "type": "number",
+          "description": "the fuel capacity in kgs."
         }
       }
     },

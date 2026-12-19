@@ -25,7 +25,27 @@
       "lowerCargoHold": 31.5
     }
   },
+  "weight": {
+    "mtow": 80300,
+    "maxZeroFuelWeight": 62913,
+    "oew": 42200,
+    "fuelCapacity": 20730
+  },
+  "payloadRange": {
+    "b": 2900,
+    "c": 3640,
+    "d": 4600
+  },
   "crew": {
     "pilots": 2
+  },
+  "engines": {
+    "amount": 2,
+    "possibleConfigurations": [
+      {
+        "engineId": "CFM-LEAP-1B25",
+        "takeoffLength": []
+      }
+    ]
   }
 }

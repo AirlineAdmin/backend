@@ -114,6 +114,12 @@ public struct Weight
     
     [JsonPropertyName("oew")]
     public int Oew { get; init; }
+    
+    [JsonPropertyName("maxZeroFuelWeight")]
+    public int MaxZeroFuelWeight { get; init; }
+    
+    [JsonPropertyName("fuelCapacity")]
+    public int FuelCapacity { get; init; }
 }
 
 public struct PayloadRange
