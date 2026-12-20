@@ -35,4 +35,12 @@ public class AircraftRepository(AircraftDbContext dbContext): IAircraftRepositor
     {
         throw new NotImplementedException();
     }
+    
+    public async Task SaveAircraftCollection(List<Models.Aircraft> aircraft)
+    {
+        await dbContext.Aircraft.AddRangeAsync(aircraft);
+        
+        await dbContext.SaveChangesAsync();
+    }
+    
 }

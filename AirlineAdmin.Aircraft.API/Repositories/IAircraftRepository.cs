@@ -24,7 +24,15 @@ public interface IAircraftRepository
     /// <summary>
     /// Saves an aircraft to the database
     /// </summary>
-    /// <param name="aircraft"></param>
+    /// <param name="aircraft">The aircraft to save</param>
     /// <returns></returns>
     Task SaveAircraft(Models.Aircraft aircraft);
+    
+    
+    /// <summary>
+    /// Saves a collection of aircraft to the database
+    /// </summary>
+    /// <param name="aircraft">The list of aircraft to save</param>
+    /// <returns></returns>
+    Task SaveAircraftCollection(List<Models.Aircraft> aircraft);
 }
