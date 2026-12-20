@@ -5,14 +5,14 @@ namespace AirlineAdmin.Shared.DTOs.Aircraft;
 public struct Weight
 {
     [JsonPropertyName("mtow")]
-    public int MTow { get; init; }
+    public double MTow { get; init; }
     
     [JsonPropertyName("oew")]
-    public int Oew { get; init; }
+    public double Oew { get; init; }
     
     [JsonPropertyName("maxZeroFuelWeight")]
-    public int MaxZeroFuelWeight { get; init; }
+    public double MaxZeroFuelWeight { get; init; }
     
     [JsonPropertyName("fuelCapacity")]
-    public int FuelCapacity { get; init; }
+    public double FuelCapacity { get; init; }
 }

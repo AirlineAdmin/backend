@@ -8,31 +8,31 @@ public struct Dimensions
     public struct ExternalDimensions
     {
         [JsonPropertyName("width")]
-        public int Width { get; init; }
+        public double Width { get; init; }
         
         [JsonPropertyName("length")]
-        public int Length { get; init; }
+        public double Length { get; init; }
         
         [JsonPropertyName("height")]
-        public int Height { get; init; }
+        public double Height { get; init; }
         
         [JsonPropertyName("wingspan")]
-        public int Wingspan { get; init; }
+        public double Wingspan { get; init; }
     }
 
     public struct InternalDimensions
     {
         [JsonPropertyName("cabinWidth")]
-        public int Width { get; init; }
+        public double Width { get; init; }
         
         [JsonPropertyName("cabinHeight")]
-        public int Height { get; init; }
+        public double Height { get; init; }
         
         [JsonPropertyName("cabinLength")]
-        public int Length { get; init; }
+        public double Length { get; init; }
         
         [JsonPropertyName("lowerCargoHold")]
-        public int LowerCargoHold { get; init; }
+        public double LowerCargoHold { get; init; }
     }
     
     [JsonPropertyName("external")]
