@@ -14,6 +14,22 @@ var garnetCache = builder.AddGarnet("garnetCache")
     .WithDataVolume();
 
 
+var userDbUsername = builder.AddParameter("userDbUsername", true);
+var userDbPassword = builder.AddParameter("userDbPassword", true);
+
+userDbUsername.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_USER") ?? "AirlineAdmin");
+userDbPassword.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_PASS") ?? "InsecureAF");
+
+
+var userDb = builder.AddPostgres("userDb",userDbUsername,userDbPassword)
+    .WithDataVolume();
+
+
+var userApi = builder.AddDotnetProject("userApi","../AirlineAdmin.User.API")
+    .WithReference(userDb)
+    .WaitFor(userDb);
+
+
 var financeDbUsername = builder.AddParameter("financeDbUsername", true);
 var financeDbPassword = builder.AddParameter("financeDbPassword", true);
 
@@ -30,30 +46,19 @@ var financeApi = builder.AddDotnetProject("financeApi","../AirlineAdmin.Finance.
     .WithReference(garnetCache)
     .WaitFor(garnetCache)
     .WithReference(messaging)
-    .WaitFor(messaging);
+    .WaitFor(messaging)
+    .WithReference(userApi);
 
 
-var userDbUsername = builder.AddParameter("userDbUsername", true);
-var userDbPassword = builder.AddParameter("userDbPassword", true);
 
-userDbUsername.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_USER") ?? "AirlineAdmin");
-userDbPassword.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_PASS") ?? "InsecureAF");
-
-
-var userDb = builder.AddPostgres("userDb",userDbUsername,userDbPassword)
-    .WithDataVolume();
-
-
-var userApi = builder.AddDotnetProject("userApi","../AirlineAdmin.User.API")
-    .WithReference(userDb)
-    .WaitFor(userDb);
 
 var aircraftDb = builder.AddMongoDB("aircraftDb")
     .WithDataVolume();
 
-var aircraftApi = builder.AddDotnetProject("aircraftApi","../AirlineAdmin.Aircraft.API")
+var aircraftApi = builder.AddDotnetProject("aircraftApi", "../AirlineAdmin.Aircraft.API")
     .WithReference(aircraftDb)
-    .WaitFor(aircraftDb);
+    .WaitFor(aircraftDb)
+    .WithReference(userApi);
 
 
 builder.Build().Run();
