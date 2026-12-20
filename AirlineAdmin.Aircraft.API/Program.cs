@@ -1,4 +1,5 @@
 using AirlineAdmin.Aircraft.API.DAL;
+using AirlineAdmin.Aircraft.API.Repositories;
 using AirlineAdmin.Aircraft.API.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,6 +14,8 @@ builder.Services.AddDbContextPool<AircraftDbContext>(options =>
         builder.Configuration.GetConnectionString("aircraftDb")!,
         "aircraftDb"));
 
+
+builder.Services.AddScoped<IAircraftRepository, AircraftRepository>();
 builder.Services.AddHostedService<AircraftImporterBackgroundService>();
 
 builder.Services.AddControllers();
