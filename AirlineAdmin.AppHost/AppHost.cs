@@ -58,7 +58,8 @@ var aircraftDb = builder.AddMongoDB("aircraftDb")
 var aircraftApi = builder.AddDotnetProject("aircraftApi", "../AirlineAdmin.Aircraft.API")
     .WithReference(aircraftDb)
     .WaitFor(aircraftDb)
-    .WithReference(userApi);
+    .WithReference(userApi)
+    .WithReference(financeApi);
 
 
 builder.Build().Run();
