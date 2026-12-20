@@ -16,11 +16,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1" />
-    <PackageReference Include="Aspire.Hosting.Garnet" Version="17.0.1" />
-    <PackageReference Include="Aspire.Hosting.Kafka" Version="17.0.1" />
-    <PackageReference Include="Aspire.Hosting.MongoDB" Version="17.0.1" />
-    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.1" />
+    <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Garnet" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.Kafka" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.MongoDB" Version="17.0.2" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
     <PackageReference Include="CommunityToolkit.Aspire.Hosting.MailPit" Version="17.0.0" />
     <PackageReference Include="CommunityToolkit.Aspire.Hosting.SeaweedFS" Version="17.0.0" />
     <PackageReference Include="DotNetEnv" Version="3.2.0" />

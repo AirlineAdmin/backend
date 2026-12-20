@@ -7,7 +7,8 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Aspire.MongoDB.EntityFrameworkCore" Version="17.0.1" />
+        <PackageReference Include="Aspire.MongoDB.EntityFrameworkCore" Version="17.0.2" />
+        <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
     </ItemGroup>
 
     <ItemGroup>
