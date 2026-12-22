@@ -15,11 +15,17 @@ public class AircraftImporterBackgroundService(IServiceProvider services): Backg
         foreach (var fileName in files)
         {
             var file = new FileStream(fileName, FileMode.Open);
-            var aircraft = await JsonSerializer.DeserializeAsync<Models.Aircraft>(file,cancellationToken: stoppingToken);
-            
-            
-            if(aircraft != null)
-                aircraftToSave.Add(aircraft);
+
+            try
+            {
+                var aircraft = await JsonSerializer.DeserializeAsync<Models.Aircraft>(file,cancellationToken: stoppingToken);
+                if(aircraft != null)
+                    aircraftToSave.Add(aircraft);
+            }
+            catch (JsonException e)
+            {
+                Console.WriteLine("Something happened during json parsing: " + e.Message);
+            }
             
         }
 
