@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airlineadmin.com/engine.schema.json",
+  "title": "Engine",
+  "description": "An engine and its attributes in the Airline Admin game",
+  "type": "object",
+  "properties": {
+    "engineId": {
+      "type": "string",
+      "description": "Id of the engine, manufacturer + engine model (and submodel), so for a CFM Leap 1B25, the id would be CFM-12B25"
+    },
+    "engineModel": {
+      "type": "string",
+      "description": "The engine model"
+    },
+    "manufacturer": {
+      "type": "string",
+      "description": "The manufacturer of the engine"
+    },
+    "thrustRating": {
+      "type": "number",
+      "description": ""
+    }
+  }
+}
