@@ -1,5 +1,8 @@
+using Microsoft.EntityFrameworkCore;
+
 namespace AirlineAdmin.Finance.API.Models;
 
+[PrimaryKey(nameof(Id))]
 public class Transaction
 {
     public Guid Id { get; init; } = Guid.CreateVersion7(); // As v7, timestamp is included.

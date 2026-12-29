@@ -1,4 +1,6 @@
+using AirlineAdmin.Finance.API.DAL;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -8,7 +10,7 @@ builder.AddServiceDefaults();
 
 builder.Services.AddProblemDetails();
 
-
+builder.AddNpgsqlDbContext<FinanceDbContext>(connectionName:"financeDb");
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJwtBearer(opt =>
 {
     opt.TokenValidationParameters = new TokenValidationParameters
