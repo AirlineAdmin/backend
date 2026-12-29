@@ -53,4 +53,17 @@ app.UseExceptionHandler();
 
 app.MapControllers();
 
+
+
+// Apply migrations automatically if in development env
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")!.Equals("Development"))
+{
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<FinanceDbContext>();
+    if (db.Database.GetPendingMigrations().Any())
+    {
+        await db.Database.MigrateAsync();
+    }
+}
+
 app.Run();
