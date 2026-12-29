@@ -1,6 +1,12 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
 
+// Loads environment variables from .env file.
+if (File.Exists("../.env"))
+{
+    DotNetEnv.Env.Load("../.env");
+}
+
 var messaging = builder.AddKafka("messaging")
     .WithDataVolume();
 
@@ -8,29 +14,52 @@ var garnetCache = builder.AddGarnet("garnetCache")
     .WithDataVolume();
 
 
+var userDbUsername = builder.AddParameter("userDbUsername", true);
+var userDbPassword = builder.AddParameter("userDbPassword", true);
+
+userDbUsername.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_USER") ?? "AirlineAdmin");
+userDbPassword.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_USERDB_PASS") ?? "InsecureAF");
+
+
+var userDb = builder.AddPostgres("userDb",userDbUsername,userDbPassword)
+    .WithDataVolume();
+
+
+var userApi = builder.AddDotnetProject("userApi","../AirlineAdmin.User.API")
+    .WithReference(userDb)
+    .WaitFor(userDb);
+
+
 var financeDbUsername = builder.AddParameter("financeDbUsername", true);
 var financeDbPassword = builder.AddParameter("financeDbPassword", true);
+
+financeDbUsername.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_FINANCEDB_USER") ?? "AirlineAdmin");
+financeDbPassword.Resource.TrySetValue(Environment.GetEnvironmentVariable("AA_FINANCEDB_PASS") ?? "InsecureAF");
 
 var financeDb = builder.AddPostgres("financeDb",financeDbUsername,financeDbPassword)
     .WithDataVolume();
 
 
-var financeApi = builder.AddProject<Projects.AirlineAdmin_Finance_API>("financeApi")
+var financeApi = builder.AddDotnetProject("financeApi","../AirlineAdmin.Finance.API")
     .WithReference(financeDb)
     .WaitFor(financeDb)
     .WithReference(garnetCache)
     .WaitFor(garnetCache)
     .WithReference(messaging)
-    .WaitFor(messaging);
+    .WaitFor(messaging)
+    .WithReference(userApi);
 
 
-var userDb = builder.AddMongoDB("userDb")
+
+
+var aircraftDb = builder.AddMongoDB("aircraftDb")
     .WithDataVolume();
 
-
-var userApi = builder.AddProject<Projects.AirlineAdmin_User_API>("userApi")
-    .WithReference(userDb)
-    .WaitFor(userDb);
+var aircraftApi = builder.AddDotnetProject("aircraftApi", "../AirlineAdmin.Aircraft.API")
+    .WithReference(aircraftDb)
+    .WaitFor(aircraftDb)
+    .WithReference(userApi)
+    .WithReference(financeApi);
 
 
 builder.Build().Run();

@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://airlineadmin.com/aircraft.schema.json",
+  "title": "Aircraft",
+  "description": "An aircraft and its attributes in the Airline Admin game",
+  "type": "object",
+  "properties": {
+    "aircraftModel": {
+      "description": "The aircraft model, in the case of a Boeing 737 Max 8, it is Max 8",
+      "type": "string"
+    },
+    "aircraftIcao": {
+      "description": "The aircraft ICAO code, in the case of a Boeing 737 Max 8, it is B37M, not mandatory, as I don't want to rule out experimental aircraft just yet",
+      "type": "string"
+    },
+    "aircraftIAta": {
+      "description": "The aircraft IATA code, in the case of a Boeing 737 Max 8, it is 7M8, not mandatory, as I don't want to rule out experimental aircraft just yet",
+      "type": "string"
+    },
+    "aircraftFamily": {
+      "description": "The aircraft family, a short and unique identifier to tie the members of a family together, in the case of a Boeing 737 Max 8, it would 737MAX",
+      "type": "string"
+    },
+    "manufacturer": {
+      "description": "The aircraft manufacturer, a short and unique string, in the case of a Boeing 737 Max 8, it is Boeing",
+      "type": "string"
+    },
+    "aircraftArchetype": {
+      "type": "string",
+      "description": "What kind the aircraft is, if it is an airliner, fighter jet, or helicopter",
+      "enum": ["Airliner","FighterJet","Helicopter"]
+    },
+    "timeline": {
+      "description": "The timeline details for an aircraft, such as production start or certification",
+      "type": "object",
+      "properties": {
+        "productionStart": {
+          "description": "the start date of production, in the format",
+          "type": "string"
+        },
+        "certification": {
+          "description": "the certification date for an aircraft",
+          "type": "string"
+        },
+        "firstFlight": {
+          "description": "The date of the first flight",
+          "type": "string"
+        }
+      },
+      "required": ["productionStart","firstFlight"],
+      "$comment": "Does not necessarily need to certified"
+    },
+    "dimensions": {
+      "description": "The measurements of an aircraft",
+      "type": "object",
+      "properties": {
+        "external": {
+          "type": "object",
+          "description": "The external measurements of an aircraft, such as height, width and length.",
+          "properties": {
+            "width": {
+              "type": "number",
+              "description": "The width of an aircraft fuselage, measured in meters"
+            },
+            "length": {
+              "type": "number",
+              "description": "The length of an aircraft fuselage, measured in meters"
+            },
+            "height": {
+              "type": "number",
+              "description": "The height of an aircraft fuselage, measured in meters"
+            },
+            "wingspan": {
+              "type": "number",
+              "description": "The total wingspan of an aircraft, measured in meters"
+            }
+          },
+          "required": ["width","length","height","wingspan"]
+        },
+        "internal": {
+          "type": "object",
+          "description": "The internal measurements of an aircraft, such as cabin height and width or lower cargo hold volume",
+          "properties": {
+            "cabinHeight": {
+              "type": "number",
+              "description": "The internal height"
+            },
+            "cabinWidth": {
+              "type": "number",
+              "description": "The internal width"
+            },
+            "cabinLength": {
+              "type": "number",
+              "description": "The internal length"
+            },
+            "lowerCargoHold": {
+              "type": "number",
+              "description": "The cubic area of the lower cargo hold, separate from the internal area, this is measured in cubic meters."
+            }
+          },
+          "required": ["cabinHeight","cabinWidth","cabinLength"]
+        }
+      },
+      "required": ["external","internal"]
+    },
+    "weight": {
+      "type": "object",
+      "description": "The various weights of an aircraft",
+      "properties": {
+        "mtow": {
+          "type": "number",
+          "description": "The maximum takeoff weight of the aircraft in kgs"
+        },
+        "oew": {
+          "type": "number",
+          "description": "Operator Empty Weight of the aircraft in kg.s"
+        },
+        "maxZeroFuelWeight": {
+          "type": "number",
+          "description": "the max zero fuel weight of the aircraft in kgs"
+        },
+        "fuelCapacity": {
+          "type": "number",
+          "description": "the fuel capacity in kgs."
+        }
+      }
+    },
+    "payloadRange": {
+      "type": "object",
+      "description": "the payload range, indicating how far an aircraft can travel with a given payload, in this schema, every point is the range extracted from the diagram, and point a will always be at range 0, so it is not included,",
+      "properties": {
+        "b": {
+          "type": "number",
+          "description": "point b is at MTOW"
+        },
+        "c": {
+          "type": "number",
+          "description": "point c is at max fuel capacity and we have to sacrifice fuel load to get there"
+        },
+        "d": {
+          "type": "number",
+          "description": "point d is at OEW"
+        }
+      }
+    },
+    "crew": {
+      "type": "object",
+      "description": "Details about the required number of pilots/cabin crew for an aircraft, (although cabin crew are not required when an aircraft is of type cargo or similar",
+      "properties": {
+        "pilots": {
+          "type": "number",
+          "description": "The minimum amount of pilots required to operate the aircraft."
+        },
+        "cabinCrew": {
+          "type": "number",
+          "description": "The minimum recommended amount of cabin crew required to serve the passengers on the aircraft"
+        }
+      },
+      "required": ["pilots"]
+    },
+    "engines": {
+      "type": "object",
+      "description": "Describes the performance of the possible engine configurations",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "description": "The amount of engines this aircraft has"
+        },
+        "possibleConfigurations": {
+          "type": "array",
+          "description": "all the possible engine configurations",
+          "items": {
+            "type": "object",
+            "description": "the engine configuration, contains payload range",
+            "properties": {
+              "engineId": {
+                "type": "string",
+                "description": "the given id of an engine, for a CFM LEAP1B25, the id would we CFM-LEAP1B25"
+              },
+              "takeoffLength": {
+                "type": "array",
+                "description": "the takeoff length for a given payload (at zero fuel weight) as an array, with steps at every 250 meters, assuming takeoff at sea level and a temperature of 15 degrees C",
+                "items": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": ["aircraftModel","aircraftFamily","manufacturer","aircraftArchetype","timeline","dimensions","crew"]
+}
+

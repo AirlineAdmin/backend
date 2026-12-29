@@ -4,3 +4,6 @@
 [Ee]xt/
 [Ll]og/
 [Ll]ogs/
+
+# Secrets
+*.env

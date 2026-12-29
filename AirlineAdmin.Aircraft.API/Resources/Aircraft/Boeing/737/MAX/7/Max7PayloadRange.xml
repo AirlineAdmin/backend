@@ -1,0 +1,11 @@
+<?xml version = '1.0'  encoding = 'ISO-8859-1'  standalone = 'yes' ?>
+<!-- PlotDigitizer data file: created on Fri Dec 18 23:53:49 CET 2026 -->
+<data>
+<image file='Max7PayloadRange.png' />
+<axesnames x='Range'  y='OEW + Payload' />
+<calibpoints minXaxisX='201.33333333333334' minXaxisY='777.0' maxXaxisX='698.6666666666666' maxXaxisY='777.3333333333334' minYaxisX='201.0' minYaxisY='777.25' maxYaxisX='201.0' maxYaxisY='32.0' aX1='0.0' aX2='5.0' aY1='90.0' aY2='165.0' isXLog='false' isYLog='false' />
+<point n='0' x='202.33333333333334' y='293.0' dx='0' dy='138.73373636246725' />
+<point n='1' x='490.0' y='293.3333333333333' dx='2.8988843542304474' dy='138.71959406896048' />
+<point n='2' x='563.3333333333334' y='364.6666666666667' dx='3.636630107386802' dy='131.54574143840392' />
+<point n='3' x='659.0' y='727.3333333333334' dx='4.600869696078058' dy='95.05437475773738' />
+</data>
