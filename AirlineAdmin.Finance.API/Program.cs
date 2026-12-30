@@ -1,6 +1,7 @@
 using AirlineAdmin.Finance.API.DAL;
 using AirlineAdmin.Finance.API.Repositories;
 using AirlineAdmin.Finance.API.Services;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -49,12 +50,19 @@ builder.Services.AddScoped<TransactionService>();
 
 builder.Services.AddControllers();
 
+builder.Services.AddApiVersioning(opt => { opt.ApiVersionReader = new UrlSegmentApiVersionReader(); }
+    ).AddMvc();
+
 
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
 app.UseExceptionHandler();
 
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 
