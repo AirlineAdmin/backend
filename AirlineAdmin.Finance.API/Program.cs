@@ -1,4 +1,6 @@
 using AirlineAdmin.Finance.API.DAL;
+using AirlineAdmin.Finance.API.Repositories;
+using AirlineAdmin.Finance.API.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -40,6 +42,9 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme).AddJw
 
 
 });
+
+builder.Services.AddScoped<ITransactionRepository, TransactionRepository>();
+builder.Services.AddScoped<TransactionService>();
 
 
 builder.Services.AddControllers();
