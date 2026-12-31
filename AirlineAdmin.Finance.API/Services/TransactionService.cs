@@ -12,10 +12,10 @@ public class TransactionService(ITransactionRepository transactionRepository)
         return await transactionRepository.GetTransactionByIdAsync(id);
     }
     
-    public async Task<IEnumerable<Transaction>> GetTransactionsByAirlineIdAsync(Guid airlineId)
+    public async Task<IEnumerable<Transaction>> GetTransactionsByAirlineIdAsync(Guid airlineId,int limit)
     {
         // TODO, needs exception handling
-        return await transactionRepository.GetTransactionsByAirlineId(airlineId);
+        return await transactionRepository.GetTransactionsByAirlineId(airlineId,limit);
     }
 
     public async Task SaveTransaction(string title,int amount,Guid airlineId, Guid accountId,Guid userId)
