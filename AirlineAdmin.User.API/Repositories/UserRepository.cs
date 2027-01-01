@@ -26,12 +26,28 @@ public class UserRepository(UserDbContext dbContext): IUserRepository
         return await dbContext.Users.Select(u => u.PasswordHash).FirstAsync();
     }
 
-    public async Task<bool> UpdateUserInfo(Models.User user)
+
+    public async Task<bool> SaveUserAsync(Models.User user)
+    {
+        try
+        {
+            await dbContext.Users.AddAsync(user);
+            await dbContext.SaveChangesAsync();
+            return true;
+        }
+        catch (Exception)
+        {
+            return false;
+        }
+        
+    }
+
+    public async Task<bool> UpdateUserInfoAsync(Models.User user)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<bool> DeleteUser(Guid userId)
+    public async Task<bool> DeleteUserAsync(Guid userId)
     {
         throw new NotImplementedException();
     }

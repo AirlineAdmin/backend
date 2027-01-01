@@ -38,19 +38,27 @@ public interface IUserRepository
     /// <param name="userId">the user's id</param>
     /// <returns>A string containing the Bcrypt-hash of the user's password for comparison in the service layer.</returns>
     public Task<string> GetUserPasswordHashAsync(Guid userId);
-
+    
     /// <summary>
     /// 
     /// </summary>
     /// <param name="user"></param>
     /// <returns></returns>
-    public Task<bool> UpdateUserInfo(Models.User user); // TODO, need to find more efficient way of doing updates.
+    public Task<bool> UpdateUserInfoAsync(Models.User user); // TODO, need to find more efficient way of doing updates.
 
+
+    /// <summary>
+    /// Saves a new user to the db
+    /// </summary>
+    /// <param name="user">the new user to create</param>
+    /// <returns>a <see cref="bool"/> on completion indicating success or not</returns>
+    public Task<bool> SaveUserAsync(Models.User user);
+    
     /// <summary>
     /// 
     /// </summary>
     /// <param name="userId"></param>
     /// <returns></returns>
-    public Task<bool> DeleteUser(Guid userId);
+    public Task<bool> DeleteUserAsync(Guid userId);
 
 }
