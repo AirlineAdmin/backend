@@ -23,8 +23,17 @@ public class Lobby
     public IEnumerable<Guid>? Airlines { get; set; } // Thinking behind this is for the user's browser to query the airline microservice for details
     
     public required DateOnly StartDate { get; init; }
-    public required DateOnly CurrentDate { get; set; }
+    
+    public required bool HasStarted { get; init; }
+    public DateOnly CurrentDate { get; set; }
+    
     public required DateOnly EndDate { get; init; }
     
     // public EconomySettings? EconomySettings { get; set; } // Not functional yet, but I want it to be a part of the schema to have a reference point later on
+
+
+    public bool HasEnded()
+    {
+        return CurrentDate.CompareTo(EndDate) >= 0;
+    }
 }
