@@ -14,6 +14,7 @@
     <ProjectReference Include="..\AirlineAdmin.Finance.API\AirlineAdmin.Finance.API.csproj" />
     <ProjectReference Include="..\AirlineAdmin.User.API\AirlineAdmin.User.API.csproj" />
     <ProjectReference Include="..\AirlineAdmin.Lobby.API\AirlineAdmin.Lobby.API.csproj" />
+    <ProjectReference Include="..\AirlineAdmin.Airline.API\AirlineAdmin.Airline.API.csproj" />
   </ItemGroup>
 
   <ItemGroup>
