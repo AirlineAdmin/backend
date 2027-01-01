@@ -32,6 +32,14 @@ public class LobbyDateTests
     {
         DateTime created = _lobby.Created();
         
-        Assert.That(created.ToShortDateString(),Is.EqualTo(DateTime.Now.ToShortDateString()));
+        Assert.That(created.ToShortDateString(),Is.EqualTo(DateTime.UtcNow.ToShortDateString()));
+    }
+    
+    [Test]
+    public void EnsureLobbyCreationDateTimeHasCorrectHourAndMinutes()
+    {
+        DateTime created = _lobby.Created();
+        
+        Assert.That(created.ToShortTimeString(),Is.EqualTo(DateTime.UtcNow.ToShortTimeString()));
     }
 }

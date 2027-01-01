@@ -19,6 +19,14 @@ public class RefreshTokenDateTimeTests
     {
         DateTime created = _token.ValidFrom();
         
-        Assert.That(created.ToShortDateString(),Is.EqualTo(DateTime.Now.ToShortDateString()));
+        Assert.That(created.ToShortDateString(),Is.EqualTo(DateTime.UtcNow.ToShortDateString()));
+    }
+    
+    [Test]
+    public void EnsureTokenValidFromDateTimeHasCorrectHourAndMinutes()
+    {
+        DateTime created = _token.ValidFrom();
+        
+        Assert.That(created.ToShortTimeString(),Is.EqualTo(DateTime.UtcNow.ToShortTimeString()));
     }
 }

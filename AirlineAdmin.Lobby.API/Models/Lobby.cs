@@ -34,7 +34,7 @@ public class Lobby
 
 
     /// <summary>
-    /// Simple utility to get when a lobby was created.
+    /// Simple utility to get when a lobby was created, always returned as UTC!
     /// </summary>
     /// <returns></returns>
     public DateTime Created()
