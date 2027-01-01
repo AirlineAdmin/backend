@@ -61,5 +61,13 @@ var aircraftApi = builder.AddDotnetProject("aircraftApi", "../AirlineAdmin.Aircr
     .WithReference(userApi)
     .WithReference(financeApi);
 
+var lobbyDb = builder.AddMongoDB("lobbyDb")
+    .WithDataVolume();
+
+var lobbyApi = builder.AddDotnetProject("lobbyApi", "../AirlineAdmin.Lobby.API")
+    .WithReference(lobbyDb)
+    .WaitFor(lobbyDb)
+    .WithReference(userApi)
+    .WaitFor(userApi);
 
 builder.Build().Run();
