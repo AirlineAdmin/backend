@@ -9,7 +9,7 @@ public class RefreshToken
 {
     public Guid Id { get; init; } = Guid.CreateVersion7();
     
-    [MaxLength(25)]
+    [MaxLength(32)]
     public required string Token { get; init; }
 
     public required DateTime ValidTo { get; init; }
