@@ -18,13 +18,13 @@ public interface ILobbyRepository
     public Task<Models.Lobby> SearchForLobbyByName(string prefix);
 
     /// <summary>
-    /// Gets 50 (by default) public lobbies.
+    /// Gets 50 (by default) public lobbies, ordered descending by creation time. 
     /// </summary>
     /// <returns>An <see cref="IEnumerable{T}"/> of public <see cref="Models.Lobby"/> </returns>
     public Task<IEnumerable<Models.Lobby>> GetPublicLobbies(int limit = 50);
     
     /// <summary>
-    /// 
+    /// Adds an airline by its id to the specified lobby
     /// </summary>
     /// <param name="lobbyId"></param>
     /// <param name="airlineId"></param>
@@ -32,24 +32,25 @@ public interface ILobbyRepository
     public Task<bool> AddAirlineToLobby(Guid lobbyId, Guid airlineId);
 
     /// <summary>
-    /// 
+    /// Updates the time of the specified lobby
     /// </summary>
-    /// <param name="newTime"></param>
-    /// <returns></returns>
-    public Task<bool> UpdateLobbyTime(DateOnly newTime);
+    /// <param name="lobbyId">The id of the lobby to update</param>
+    /// <param name="newTime">the new time to update to</param>
+    /// <returns>A <see cref="bool"/> representing success or not</returns>
+    public Task<bool> UpdateLobbyTime(Guid lobbyId, DateOnly newTime);
 
     /// <summary>
-    /// 
+    /// Saves a lobby to the db
     /// </summary>
-    /// <param name="lobby"></param>
-    /// <returns></returns>
+    /// <param name="lobby">the populated lobby entity</param>
+    /// <returns><see cref="bool"/> indicating the lobby got successfully saved or not</returns>
     public Task<bool> SaveLobby(Models.Lobby lobby);
     
     
     /// <summary>
-    /// 
+    /// Deletes a lobby from the db, returns false if the lobby does not exist.
     /// </summary>
-    /// <param name="lobbyId"></param>
-    /// <returns></returns>
+    /// <param name="lobbyId">the id of the lobby</param>
+    /// <returns><see cref="bool"/> indicating a successful deletion or not</returns>
     public Task<bool> DeleteLobby(Guid lobbyId);
 }
