@@ -38,4 +38,27 @@ public class AuthController(UserService userService, RefreshTokenService tokenSe
 
         return BadRequest();
     }
+    
+    [HttpPost("signup")]
+    [AllowAnonymous]
+    public async Task<IActionResult> Signup([FromBody] SignupRequest request)
+    {
+        try
+        {
+            var user = await userService.CreateNewUser(request);
+
+            var accessToken = JwtUtils.GenerateToken(user);
+            var refreshToken = await tokenService.GenerateAndSaveTokenAsync(user);
+        
+            HttpContext.SetRefreshTokenCookie(refreshToken.Token);
+            HttpContext.SetAccessTokenCookie(accessToken);
+            
+            return Ok();
+        }
+        catch (Exception)
+        {
+            return BadRequest();
+        }
+    }
+    
 }

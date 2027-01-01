@@ -17,7 +17,7 @@ public class UserService(IUserRepository userRepository)
     }
 
 
-    public async Task<bool> CreateNewUser(SignupRequest signupRequest)
+    public async Task<Models.User> CreateNewUser(SignupRequest signupRequest)
     {
         var user = new Models.User
         {
@@ -28,6 +28,7 @@ public class UserService(IUserRepository userRepository)
             IsEmailConfirmed = false,
             PasswordHash = BCrypt.Net.BCrypt.EnhancedHashPassword(signupRequest.password)
         };
-        return await userRepository.SaveUserAsync(user);
+        await userRepository.SaveUserAsync(user);
+        return user;
     }
 }
