@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AirlineAdmin.Shared.Extensions;
 using AirlineAdmin.User.API.Extensions;
 using Microsoft.EntityFrameworkCore;
 

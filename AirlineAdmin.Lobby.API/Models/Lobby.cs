@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using AirlineAdmin.Shared.DTOs.Lobby;
+using AirlineAdmin.Shared.Extensions;
 using Microsoft.EntityFrameworkCore;
 
 namespace AirlineAdmin.Lobby.API.Models;
@@ -32,6 +33,19 @@ public class Lobby
     // public EconomySettings? EconomySettings { get; set; } // Not functional yet, but I want it to be a part of the schema to have a reference point later on
 
 
+    /// <summary>
+    /// Simple utility to get when a lobby was created.
+    /// </summary>
+    /// <returns></returns>
+    public DateTime Created()
+    {
+        return Id.GetDateTimeFromV7();
+    }
+
+    /// <summary>
+    /// Simple method to check if a lobby has ended.
+    /// </summary>
+    /// <returns></returns>
     public bool HasEnded()
     {
         return CurrentDate.CompareTo(EndDate) >= 0;
