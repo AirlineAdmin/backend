@@ -19,4 +19,6 @@ public class User
     public required string Email { get; init; }
 
     public bool IsEmailConfirmed { get; set; } = false;
+    
+    public string PasswordHash { get; set; } = string.Empty;
 }
