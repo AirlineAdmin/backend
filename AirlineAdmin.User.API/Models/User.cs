@@ -1,13 +1,22 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace AirlineAdmin.User.API.Models;
 
+[PrimaryKey(nameof(Id))]
 public class User
 {
-    public required Guid Id { get; set; } = Guid.CreateVersion7();
+    public required Guid Id { get; init; }
 
+    [MaxLength(50)]
     public required string Username { get; init; } = string.Empty;
     
     [MaxLength(50)]
-    public required string DisplayName { get; set; } = string.Empty;
+    public required string DisplayName { get; init; } = string.Empty;
+    
+    [MaxLength(255)]
+    [EmailAddress]
+    public required string Email { get; init; }
+
+    public bool IsEmailConfirmed { get; set; } = false;
 }

@@ -7,7 +7,7 @@ namespace AirlineAdmin.User.API.Models;
 [PrimaryKey(nameof(Id))]
 public class RefreshToken
 {
-    public Guid Id { get; init; } = Guid.CreateVersion7();
+    public required Guid Id { get; init; }
     
     [MaxLength(32)]
     public required string Token { get; init; }
@@ -15,8 +15,7 @@ public class RefreshToken
     public required DateTime ValidTo { get; init; }
     
     public required Guid UserId { get; init; }
-
-
+    
     /// <summary>
     /// As guid v7s contain their creation time, we can use that as the valid from time. 
     /// </summary>

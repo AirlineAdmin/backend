@@ -15,6 +15,7 @@ public class RefreshTokenService(IRefreshTokenRepository refreshTokenRepository)
     {
         var token = new RefreshToken()
         {
+            Id = Guid.CreateVersion7(),
             Token = RandomNumberGenerator.GetHexString(32),
             UserId = user.Id,
             ValidTo = DateTime.Now.AddDays(3) // TODO, make this configurable in the env file
