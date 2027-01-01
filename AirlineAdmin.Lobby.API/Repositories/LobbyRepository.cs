@@ -5,27 +5,27 @@ namespace AirlineAdmin.Lobby.API.Repositories;
 
 public class LobbyRepository(LobbyDbContext dbContext): ILobbyRepository
 {
-    public async Task<Models.Lobby> GetLobbyById(Guid id)
+    public async Task<Models.Lobby> GetLobbyByIdAsync(Guid id)
     {
         return await dbContext.Lobbies.FirstAsync(l => l.Id.Equals(id));
     }
 
-    public async Task<Models.Lobby> SearchForLobbyByName(string prefix)
+    public async Task<Models.Lobby> SearchForLobbyByNameAsync(string prefix)
     {
         throw new NotImplementedException();
     }
 
-    public async Task<IEnumerable<Models.Lobby>> GetPublicLobbies(int limit = 50)
+    public async Task<IEnumerable<Models.Lobby>> GetPublicLobbiesAsync(int limit = 50)
     {
         return await dbContext.Lobbies.Where(l => l.IsPublic).OrderByDescending(l => l.Id).Take(limit).ToListAsync();
     }
 
-    public async Task<bool> AddAirlineToLobby(Guid lobbyId, Guid airlineId)
+    public async Task<bool> AddAirlineToLobbyAsync(Guid lobbyId, Guid airlineId)
     {
         throw new NotImplementedException(); // I want to implement the airline microservice before this.
     }
 
-    public async Task<bool> UpdateLobbyTime(Guid lobbyId, DateOnly newTime)
+    public async Task<bool> UpdateLobbyTimeAsync(Guid lobbyId, DateOnly newTime)
     {
         try
         {
@@ -40,7 +40,7 @@ public class LobbyRepository(LobbyDbContext dbContext): ILobbyRepository
         }
     }
 
-    public async Task<bool> SaveLobby(Models.Lobby lobby)
+    public async Task<bool> SaveLobbyAsync(Models.Lobby lobby)
     {
         try
         {
@@ -54,7 +54,7 @@ public class LobbyRepository(LobbyDbContext dbContext): ILobbyRepository
         }
     }
 
-    public async Task<bool> DeleteLobby(Guid lobbyId)
+    public async Task<bool> DeleteLobbyAsync(Guid lobbyId)
     {
         try
         {
