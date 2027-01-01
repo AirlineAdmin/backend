@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\AirlineAdmin.ServiceDefaults\AirlineAdmin.ServiceDefaults.csproj" />
+        <ProjectReference Include="..\AirlineAdmin.Shared\AirlineAdmin.Shared.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Aspire.MongoDB.EntityFrameworkCore" Version="17.0.2" />
+      <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.16" />
+      <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+      <PackageReference Include="NUnit" Version="5.1.0" />
+      <PackageReference Include="NUnit.Analyzers" Version="4.17.0">
+        <PrivateAssets>all</PrivateAssets>
+        <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      </PackageReference>
+      <PackageReference Include="NUnit3TestAdapter" Version="6.4.0" />
+    </ItemGroup>
+  
+
+</Project>
