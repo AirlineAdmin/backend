@@ -35,7 +35,7 @@ public class LobbyController(LobbyService lobbyService):ControllerBase
     [HttpPost("new")]
     public async Task<IActionResult> CreateNewLobby([FromBody] LobbyCreationDto dto)
     {
-        var creatorId = HttpContext.User.Claims.First(c => c.Type == JwtRegisteredClaimNames.NameId);
+        var creatorId = HttpContext.User.Claims.First(c => c.Type == JwtRegisteredClaimNames.Sub);
         
         if (!Guid.TryParse(creatorId.Value, out Guid resId)) return BadRequest();
         
@@ -48,7 +48,7 @@ public class LobbyController(LobbyService lobbyService):ControllerBase
     [HttpPost("{id}/delete")]
     public async Task<IActionResult> DeleteLobby([FromRoute] string id)
     {
-        var creatorId = HttpContext.User.Claims.First(c => c.Type == JwtRegisteredClaimNames.NameId);
+        var creatorId = HttpContext.User.Claims.First(c => c.Type == JwtRegisteredClaimNames.Sub);
         
         if (!Guid.TryParse(creatorId.Value, out Guid creId) || 
             !Guid.TryParse(id, out Guid lobId)) 
