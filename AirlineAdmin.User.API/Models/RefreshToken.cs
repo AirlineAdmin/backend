@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using AirlineAdmin.Shared.Extensions;
 using AirlineAdmin.User.API.Extensions;
 using Microsoft.EntityFrameworkCore;
 
@@ -17,7 +18,7 @@ public class RefreshToken
     public required Guid UserId { get; init; }
     
     /// <summary>
-    /// As guid v7s contain their creation time, we can use that as the valid from time. 
+    /// As guid v7s contain their creation time (in UTC!!), we can use that as the valid from time. 
     /// </summary>
     /// <returns>A <see cref="DateTime"/> object containing the date the refresh token was created</returns>
     public DateTime ValidFrom()

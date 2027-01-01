@@ -1,4 +1,4 @@
-namespace AirlineAdmin.User.API.Extensions;
+namespace AirlineAdmin.Shared.Extensions;
 
 public static class GuidExtensions
 {
