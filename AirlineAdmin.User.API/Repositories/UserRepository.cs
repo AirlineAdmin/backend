@@ -15,6 +15,11 @@ public class UserRepository(UserDbContext dbContext): IUserRepository
     {
         return await dbContext.Users.FirstAsync(u => u.Id.Equals(userId));
     }
+    
+    public async Task<Models.User> GetUserByUsernameAsync(string username)
+    {
+        return await dbContext.Users.FirstAsync(u => u.Username.Equals(username));
+    }
 
     public async Task<string> GetUserPasswordHashAsync(Guid userId)
     {

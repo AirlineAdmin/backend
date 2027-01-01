@@ -25,6 +25,14 @@ public interface IUserRepository
     public Task<Models.User> GetUserByIdAsync(Guid userId);
     
     /// <summary>
+    /// Gets a user object by their username, IMPORTANT, should never under any circumstances be transferred to the frontend,
+    /// see <see cref="GetUserDtoByIdAsync" /> for method appropriate for transferring directly to the frontend.
+    /// </summary>
+    /// <param name="username">the user's username</param>
+    /// <returns><see cref="Models.User"/></returns>
+    public Task<Models.User> GetUserByUsernameAsync(string username);
+    
+    /// <summary>
     /// Gets the password hash for comparison in the service class, should NOT under ANY circumstances be transferred to the frontend.
     /// </summary>
     /// <param name="userId">the user's id</param>
