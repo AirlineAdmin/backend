@@ -11,6 +11,22 @@ public class RefreshTokenRepository(UserDbContext dbContext): IRefreshTokenRepos
         return await dbContext.RefreshTokens.FirstAsync(rt => rt.Token.Equals(token));
     }
 
+
+    public async Task<bool> SaveRefreshToken(RefreshToken token)
+    {
+        try
+        {
+            dbContext.RefreshTokens.Add(token);
+            await dbContext.SaveChangesAsync();
+            return true;
+        }
+        catch (Exception)
+        {
+            return false; // TODO, make error handling more specific and robust.
+        }
+        
+    }
+
     public async Task<bool> DeleteRefreshToken(string token)
     {
         try

@@ -12,7 +12,9 @@ public class RefreshToken
     [MaxLength(25)]
     public required string Token { get; init; }
 
-    public required DateTime ValidTo { get; set; }
+    public required DateTime ValidTo { get; init; }
+    
+    public required Guid UserId { get; init; }
 
 
     /// <summary>
