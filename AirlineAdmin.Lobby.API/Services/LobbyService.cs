@@ -25,6 +25,12 @@ public class LobbyService(ILobbyRepository lobbyRepository)
     }
 
 
+    /// <summary>
+    /// Creates a new lobby with the given values sent from the frontend
+    /// </summary>
+    /// <param name="dto">the dto sent from the frontend</param>
+    /// <param name="creatorId">the id of the one sending the request, acquired from HttpContext NameId claim</param>
+    /// <returns>a <see cref="bool"/> indicating successful creation or not.</returns>
     public async Task<bool> CreateNewLobbyAsync(LobbyCreationDto dto,Guid creatorId)
     {
         try
@@ -49,5 +55,23 @@ public class LobbyService(ILobbyRepository lobbyRepository)
             return false;
 
         }
+    }
+    
+    
+    /// <summary>
+    /// Deletes a lobby with the given id as long as the one requesting the deletion is the same as the owner.
+    /// </summary>
+    /// <param name="id">The id of the lobby</param>
+    /// <param name="requestorId">the id of the one requesting the deletion</param>
+    /// <returns>A <see cref="bool"/> representing the success or not</returns>
+    public async Task<bool> DeleteLobbyByIdAsync(Guid id,Guid requestorId)
+    {
+        var lobby = await lobbyRepository.GetLobbyByIdAsync(id);
+        if (lobby.CreatorId.Equals(requestorId))
+        {
+            await lobbyRepository.DeleteLobbyAsync(lobby.Id);
+            return true;
+        }
+        return false;
     }
 }
