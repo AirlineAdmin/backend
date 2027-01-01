@@ -10,6 +10,10 @@
         <ProjectReference Include="..\AirlineAdmin.ServiceDefaults\AirlineAdmin.ServiceDefaults.csproj" />
         <ProjectReference Include="..\AirlineAdmin.Shared\AirlineAdmin.Shared.csproj" />
     </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="Aspire.MongoDB.EntityFrameworkCore" Version="17.0.2" />
+    </ItemGroup>
   
 
 </Project>
